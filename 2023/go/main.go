@@ -6,7 +6,7 @@ import (
 	"os"
 	"strconv"
 
-	"github.com/LaJase/advent_of_code/2023/go/internal"
+	"advent_of_code/2023/go/pkg"
 )
 
 func main() {
@@ -45,6 +45,6 @@ func main() {
 	}
 
 	inputPath := *sInputFile
-	internal.RunChallenge(day, inputPath, *bAll, *bFirst, *bSecond)
+	pkg.RunChallenge(day, inputPath, *bAll, *bFirst, *bSecond)
 	fmt.Println("=============================")
 }

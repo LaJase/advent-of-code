@@ -1,7 +1,8 @@
-package internal
+// Package pkg
+package pkg
 
 import (
-	"github.com/LaJase/advent_of_code/2023/go/days/day_01"
+	"advent_of_code/2023/go/days/day01"
 )
 
 // RunChallenge executes the challenge of a specific day with the provided input.
@@ -10,7 +11,7 @@ func RunChallenge(day int, inputPath string, all bool, first bool, second bool) 
 	input := LoadInputLines(inputPath)
 
 	mapping := map[int]func([]string, bool, bool, bool){
-		1: day_01.Run,
+		1: day01.Run,
 		// 2:  day_02.Run,
 		// 3:  day_03.Run,
 		// 4:  day_04.Run,
