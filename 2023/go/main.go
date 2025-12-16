@@ -34,7 +34,7 @@ func main() {
 
 	if *sInputFile == "" {
 		currentWd, _ := os.Getwd()
-		*sInputFile = fmt.Sprintf("%s/../puzzles/day%02d.txt", currentWd, day)
+		*sInputFile = fmt.Sprintf("%s/days/day%02d/day%02d_example_1.txt", currentWd, day, day)
 		_, err := os.Stat(*sInputFile)
 		if os.IsNotExist(err) {
 			fmt.Println("No input file found or given")
