@@ -6,7 +6,7 @@ import (
 	"os"
 	"strconv"
 
-	"advent_of_code/2023/go/pkg"
+	"github.com/LaJase/advent-of-code/2023/go/pkg"
 )
 
 func main() {

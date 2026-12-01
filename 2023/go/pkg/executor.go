@@ -2,7 +2,7 @@
 package pkg
 
 import (
-	"advent_of_code/2023/go/days/day01"
+	"github.com/LaJase/advent-of-code/2023/go/days/day01"
 )
 
 // RunChallenge executes the challenge of a specific day with the provided input.
