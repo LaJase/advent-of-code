@@ -1,0 +1,78 @@
+# Advent of Code helpers. Usage: task <name> [DAY=N] [YEAR=YYYY]
+# DAY defaults to today's day of the month, YEAR to 2026.
+version: '3'
+
+vars:
+  YEAR: '2026'
+  DAY:
+    sh: date +%-d
+  DD:
+    sh: printf '%02d' {{.DAY}}
+  GO_DIR: '{{.YEAR}}/go'
+
+tasks:
+  default:
+    cmds:
+      - task --list
+
+  new:
+    desc: Create the day folder from the template, register it in the runner and download the input
+    dir: '{{.GO_DIR}}'
+    preconditions:
+      - sh: '[ {{.DAY}} -ge 1 ] && [ {{.DAY}} -le 12 ]'
+        msg: 'DAY must be between 1 and 12 (got {{.DAY}})'
+      - sh: '[ ! -e days/day{{.DD}} ]'
+        msg: 'days/day{{.DD}} already exists, nothing done'
+      - sh: 'grep -q "^\s*// {{.DAY}}: *{day{{.DD}}\." pkg/runner.go'
+        msg: 'day {{.DAY}} is not commented out in pkg/runner.go, register it by hand'
+    cmds:
+      - mkdir -p days/day{{.DD}}
+      - touch days/day{{.DD}}/example.txt
+      - for: [main.go, main_test.go]
+        cmd: sed -e 's/__DD__/{{.DD}}/g' -e 's/__DAY__/{{.DAY}}/g' -e 's/__YEAR__/{{.YEAR}}/g' template/{{.ITEM}}.tmpl > days/day{{.DD}}/{{.ITEM}}
+      - >-
+        sed -i
+        -e 's#^\(\s*\)// \("[^"]*/days/day{{.DD}}"\)#\1\2#'
+        -e 's#^\(\s*\)// \({{.DAY}}: *{day{{.DD}}\.\)#\1\2#'
+        pkg/runner.go
+      - gofmt -w pkg/runner.go
+      - go build ./...
+      - echo "days/day{{.DD}} created and registered"
+      - task: input
+
+  input:
+    desc: Download the input of the day into YEAR/puzzles/dayDD.txt
+    cmds:
+      - bash {{.YEAR}}/init.sh {{.DAY}}
+
+  ex:
+    desc: Run the day on its example
+    dir: '{{.GO_DIR}}'
+    cmds:
+      - go run . -day {{.DAY}} -example
+
+  run:
+    desc: Run the day on the real input
+    dir: '{{.GO_DIR}}'
+    cmds:
+      - go run . -day {{.DAY}}
+
+  test:
+    desc: Test the day (without cache)
+    dir: '{{.GO_DIR}}'
+    cmds:
+      - go test -count=1 -v ./days/day{{.DD}}/
+
+  watch:
+    desc: Rerun the day's tests on every save
+    dir: '{{.GO_DIR}}'
+    cmds:
+      - find days/day{{.DD}} -name '*.go' -o -name '*.txt' | entr -c go test -count=1 -v ./days/day{{.DD}}/
+
+  check:
+    desc: gofmt + go vet + all tests (before committing)
+    dir: '{{.GO_DIR}}'
+    cmds:
+      - test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
+      - go vet ./...
+      - go test -count=1 ./...
