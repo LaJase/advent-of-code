@@ -45,13 +45,15 @@ and each subfolder represents a specific day of the challenge.
 │   │ │ ├── example.txt
 │   │ │ ├── main.go
 │   │ │ └── main_test.go
-│   │ └── ... (day02 → day12)
+│   │ └── ...           # one folder per day, created with `task new`
 │   ├── cast/           # casting helpers
 │   ├── pkg/
 │   │ ├── loader.go
-│   │ └── runner.go
+│   │ └── runner.go     # registers each day (days not started are commented out)
+│   ├── template/       # templates used by `task new`
 │   ├── main.go
 │   └── go.mod
+├── Taskfile.yml        # shortcuts for the daily commands (https://taskfile.dev)
 └── go.work             # Go workspace (2023/go + 2026/go)
 ```
 
@@ -98,6 +100,22 @@ go run . -day XX -input path/to/input.txt
 ### 2026
 
 Since 2025, Advent of Code has 12 days. Each day lives in `2026/go/days/dayXX/`.
+
+The daily commands are available through [Task](https://taskfile.dev), from the root of the repository.
+`DAY` defaults to today's day of the month.
+
+```bash
+task                # list the tasks
+task new DAY=2      # create days/day02 from the template, register it in the runner, download the input
+task input DAY=2    # only download the input
+task ex DAY=2       # run on the example
+task run DAY=2      # run on the real input
+task test DAY=2     # run the day's tests (verbose, no cache)
+task watch DAY=2    # rerun the tests on every save (needs entr)
+task check          # gofmt + go vet + all the tests
+```
+
+Without Task:
 
 ```bash
 bash 2026/init.sh 1            # download the input into 2026/puzzles/day01.txt (needs 2026/session-token.txt)
