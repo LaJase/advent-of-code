@@ -1,37 +1,39 @@
+// Command go runs the Advent of Code 2026 solutions.
 package main
 
-import (
-	"flag"
-	"fmt"
-	"os"
+import "github.com/LaJase/advent-of-code/shared/go/runner"
 
-	"github.com/LaJase/advent-of-code/2026/go/pkg"
+import (
+	"github.com/LaJase/advent-of-code/2026/go/days/day01"
+	"github.com/LaJase/advent-of-code/2026/go/days/day02"
+	// "github.com/LaJase/advent-of-code/2026/go/days/day03"
+	// "github.com/LaJase/advent-of-code/2026/go/days/day04"
+	// "github.com/LaJase/advent-of-code/2026/go/days/day05"
+	// "github.com/LaJase/advent-of-code/2026/go/days/day06"
+	// "github.com/LaJase/advent-of-code/2026/go/days/day07"
+	// "github.com/LaJase/advent-of-code/2026/go/days/day08"
+	// "github.com/LaJase/advent-of-code/2026/go/days/day09"
+	// "github.com/LaJase/advent-of-code/2026/go/days/day10"
+	// "github.com/LaJase/advent-of-code/2026/go/days/day11"
+	// "github.com/LaJase/advent-of-code/2026/go/days/day12"
 )
 
+// days not started yet are commented out: `task new` uncomments them.
+var days = runner.Days{
+	1: {day01.Part1, day01.Part2},
+	2: {day02.Part1, day02.Part2},
+	// 3:  {day03.Part1, day03.Part2},
+	// 4:  {day04.Part1, day04.Part2},
+	// 5:  {day05.Part1, day05.Part2},
+	// 6:  {day06.Part1, day06.Part2},
+	// 7:  {day07.Part1, day07.Part2},
+	// 8:  {day08.Part1, day08.Part2},
+	// 9:  {day09.Part1, day09.Part2},
+	// 10: {day10.Part1, day10.Part2},
+	// 11: {day11.Part1, day11.Part2},
+	// 12: {day12.Part1, day12.Part2},
+}
+
 func main() {
-	day := flag.Int("day", 0, "day to run (1-12)")
-	part := flag.Int("part", 0, "part to run (1 or 2, 0 = both)")
-	example := flag.Bool("example", false, "use days/dayXX/example.txt instead of the real input")
-	input := flag.String("input", "", "explicit input file path (overrides -example)")
-	flag.Parse()
-
-	if *day < 1 || *day > 12 {
-		fmt.Fprintln(os.Stderr, "missing or invalid -day (1-12)")
-		flag.Usage()
-		os.Exit(1)
-	}
-
-	path := *input
-	if path == "" {
-		if *example {
-			path = fmt.Sprintf("days/day%02d/example.txt", *day)
-		} else {
-			path = fmt.Sprintf("../puzzles/day%02d.txt", *day)
-		}
-	}
-
-	if err := pkg.Run(*day, *part, path); err != nil {
-		fmt.Fprintln(os.Stderr, err)
-		os.Exit(1)
-	}
+	runner.Main(days)
 }

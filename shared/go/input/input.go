@@ -1,5 +1,5 @@
-// Package pkg holds the shared helpers used by every day.
-package pkg
+// Package input reads puzzle inputs.
+package input
 
 import (
 	"fmt"
@@ -7,9 +7,9 @@ import (
 	"strings"
 )
 
-// LoadInputLines reads the file at path and returns its lines,
+// Lines reads the file at path and returns its lines,
 // without the trailing empty line.
-func LoadInputLines(path string) ([]string, error) {
+func Lines(path string) ([]string, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return nil, fmt.Errorf("load input %q: %w", path, err)
@@ -21,9 +21,9 @@ func LoadInputLines(path string) ([]string, error) {
 	return strings.Split(content, "\n"), nil
 }
 
-// MustLoadInputLines is LoadInputLines for tests: it panics on error.
-func MustLoadInputLines(path string) []string {
-	lines, err := LoadInputLines(path)
+// MustLines is Lines for tests: it panics on error.
+func MustLines(path string) []string {
+	lines, err := Lines(path)
 	if err != nil {
 		panic(err)
 	}

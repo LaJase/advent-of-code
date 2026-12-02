@@ -3,7 +3,7 @@ package cast_test
 import (
 	"testing"
 
-	"github.com/LaJase/advent-of-code/2026/go/cast"
+	"github.com/LaJase/advent-of-code/shared/go/cast"
 )
 
 func TestToInt(t *testing.T) {

@@ -6,7 +6,7 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/LaJase/advent-of-code/2026/go/cast"
+	"github.com/LaJase/advent-of-code/shared/go/cast"
 )
 
 // Part1 solves the first part of the puzzle.

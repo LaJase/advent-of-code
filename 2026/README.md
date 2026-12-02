@@ -24,6 +24,8 @@ With [Task](https://taskfile.dev), from the root of the repository (`DAY` defaul
 ```bash
 task new DAY=2      # create the day from the template, register it, download the input
 task watch DAY=2    # rerun the tests on every save
+task watch:ex DAY=2 # rerun the example on every save
+task watch:run DAY=2 # rerun the real input on every save
 task run DAY=2      # run on the real input
 task check          # before committing
 ```
@@ -31,7 +33,7 @@ task check          # before committing
 Without Task:
 
 ```bash
-bash init.sh 1                 # download the input into puzzles/day01.txt (needs session-token.txt)
+bash init.sh 1                 # download the input into puzzles/day01.txt (needs ../session-token.txt)
 
 cd go
 go run . -day 1 -example       # run on days/day01/example.txt

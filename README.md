@@ -34,6 +34,7 @@ and each subfolder represents a specific day of the challenge.
 │ │ │ └── loader.go
 │ │ ├── main.go
 │ │ └── go.mod
+├── 2025/               # same layout as 2026
 ├── 2026/
 │ ├── puzzles/          # inputs (git-ignored)
 │ │ ├── day01.txt
@@ -46,15 +47,16 @@ and each subfolder represents a specific day of the challenge.
 │   │ │ ├── main.go
 │   │ │ └── main_test.go
 │   │ └── ...           # one folder per day, created with `task new`
-│   ├── cast/           # casting helpers
-│   ├── pkg/
-│   │ ├── loader.go
-│   │ └── runner.go     # registers each day (days not started are commented out)
 │   ├── template/       # templates used by `task new`
-│   ├── main.go
+│   ├── main.go         # registers each day (days not started are commented out)
 │   └── go.mod
+├── shared/go/          # Go code shared by 2025 and 2026
+│   ├── cast/           # casting helpers
+│   ├── input/          # input loading
+│   ├── mathx/          # math helpers (Mod)
+│   └── runner/         # command line (-day, -part, -example, -input)
 ├── Taskfile.yml        # shortcuts for the daily commands (https://taskfile.dev)
-└── go.work             # Go workspace (2023/go + 2026/go)
+└── go.work             # Go workspace (2023/go + 2025/go + 2026/go + shared/go)
 ```
 
 ## Running the Python Solutions
@@ -97,12 +99,12 @@ cd 2023/go
 go run . -day XX -input path/to/input.txt
 ```
 
-### 2026
+### 2025 and 2026
 
-Since 2025, Advent of Code has 12 days. Each day lives in `2026/go/days/dayXX/`.
+Since 2025, Advent of Code has 12 days. Each day lives in `YYYY/go/days/dayXX/`.
 
 The daily commands are available through [Task](https://taskfile.dev), from the root of the repository.
-`DAY` defaults to today's day of the month.
+`DAY` defaults to today's day of the month and `YEAR` to 2026; add `YEAR=2025` to work on 2025 (e.g. `task new YEAR=2025 DAY=1`).
 
 ```bash
 task                # list the tasks
@@ -112,13 +114,15 @@ task ex DAY=2       # run on the example
 task run DAY=2      # run on the real input
 task test DAY=2     # run the day's tests (verbose, no cache)
 task watch DAY=2    # rerun the tests on every save (needs entr)
+task watch:ex DAY=2 # rerun the example on every save (needs entr)
+task watch:run DAY=2 # rerun the real input on every save (needs entr)
 task check          # gofmt + go vet + all the tests
 ```
 
 Without Task:
 
 ```bash
-bash 2026/init.sh 1            # download the input into 2026/puzzles/day01.txt (needs 2026/session-token.txt)
+bash 2026/init.sh 1            # download the input into 2026/puzzles/day01.txt (needs session-token.txt at the root)
 
 cd 2026/go
 go run . -day 1 -example       # run on days/day01/example.txt

@@ -10,7 +10,7 @@ fi
 
 day=$((10#$1))
 folder=$(cd "$(dirname "$0")" && pwd)
-token_file="$folder/session-token.txt"
+token_file="$(dirname "$folder")/session-token.txt"
 out="$folder/puzzles/$(printf 'day%02d.txt' "$day")"
 
 if [ ! -s "$token_file" ]; then
