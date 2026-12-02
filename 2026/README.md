@@ -1,21 +1,21 @@
 # 🎄 Advent of Code 2026 🎄
 
-### Collected Stars 2/24 ⭐
+## Collected Stars 2/24 ⭐
 
-| Day                                          | Go |
-| -------------------------------------------- | -- |
-| [Day 1](https://adventofcode.com/2026/day/1) | [🌟 🌟](./go/days/day01/main.go) |
-| [Day 2](https://adventofcode.com/2026/day/2) | |
-| [Day 3](https://adventofcode.com/2026/day/3) | |
-| [Day 4](https://adventofcode.com/2026/day/4) | |
-| [Day 5](https://adventofcode.com/2026/day/5) | |
-| [Day 6](https://adventofcode.com/2026/day/6) | |
-| [Day 7](https://adventofcode.com/2026/day/7) | |
-| [Day 8](https://adventofcode.com/2026/day/8) | |
-| [Day 9](https://adventofcode.com/2026/day/9) | |
-| [Day 10](https://adventofcode.com/2026/day/10) | |
-| [Day 11](https://adventofcode.com/2026/day/11) | |
-| [Day 12](https://adventofcode.com/2026/day/12) | |
+| Day                                            | Go                               |
+| ---------------------------------------------- | -------------------------------- |
+| [Day 1](https://adventofcode.com/2026/day/1)   | [🌟 🌟](./go/days/day01/main.go) |
+| [Day 2](https://adventofcode.com/2026/day/2)   | [🌟 🌟](./go/days/day02/main.go) |
+| [Day 3](https://adventofcode.com/2026/day/3)   |                                  |
+| [Day 4](https://adventofcode.com/2026/day/4)   |                                  |
+| [Day 5](https://adventofcode.com/2026/day/5)   |                                  |
+| [Day 6](https://adventofcode.com/2026/day/6)   |                                  |
+| [Day 7](https://adventofcode.com/2026/day/7)   |                                  |
+| [Day 8](https://adventofcode.com/2026/day/8)   |                                  |
+| [Day 9](https://adventofcode.com/2026/day/9)   |                                  |
+| [Day 10](https://adventofcode.com/2026/day/10) |                                  |
+| [Day 11](https://adventofcode.com/2026/day/11) |                                  |
+| [Day 12](https://adventofcode.com/2026/day/12) |                                  |
 
 ## Usage
 
