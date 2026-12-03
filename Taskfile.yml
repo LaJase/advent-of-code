@@ -57,6 +57,12 @@ tasks:
     cmds:
       - go run . -day {{.DAY}}
 
+  run:all:
+    desc: Run every registered day of the year on the real input
+    dir: '{{.GO_DIR}}'
+    cmds:
+      - go run . -all
+
   test:
     desc: Test the day (without cache)
     dir: '{{.GO_DIR}}'
