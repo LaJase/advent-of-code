@@ -1,6 +1,8 @@
 // Package day03 solves https://adventofcode.com/2026/day/3
 package day03
 
+import "github.com/LaJase/advent-of-code/shared/go/grid"
+
 // Part1 solves the first part of the puzzle.
 func Part1(input []string) int {
 	size := len(input)
@@ -26,19 +28,15 @@ func Part1(input []string) int {
 	return result
 }
 
-type point struct {
-	r, c int
-}
-
 // Part2 solves the second part of the puzzle.
 func Part2(input []string) int {
-	var trees []point
-	isTree := make(map[point]bool)
+	var trees []grid.Point
+	isTree := make(map[grid.Point]bool)
 
 	for row, line := range input {
 		for col, ch := range line {
 			if ch == '#' {
-				pos := point{row, col}
+				pos := grid.Point{R: row, C: col}
 				trees = append(trees, pos)
 				isTree[pos] = true
 			}
@@ -56,11 +54,11 @@ func Part2(input []string) int {
 
 			a := trees[i]
 			b := trees[i2]
-			dr := b.r - a.r
-			dc := b.c - a.c
+			dr := b.R - a.R
+			dc := b.C - a.C
 
-			ptC := point{a.r - dc, a.c + dr}
-			ptD := point{b.r - dc, b.c + dr}
+			ptC := grid.Point{R: a.R - dc, C: a.C + dr}
+			ptD := grid.Point{R: b.R - dc, C: b.C + dr}
 
 			if isTree[ptC] && isTree[ptD] {
 				result++
