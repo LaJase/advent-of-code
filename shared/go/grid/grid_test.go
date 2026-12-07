@@ -13,6 +13,44 @@ func TestAdd(t *testing.T) {
 	}
 }
 
+func TestSub(t *testing.T) {
+	p, q := grid.Point{2, 3}, grid.Point{-1, 1}
+	got := p.Sub(q)
+	if want := (grid.Point{3, 2}); got != want {
+		t.Errorf("Sub() = %v, want %v", got, want)
+	}
+	if q.Add(got) != p {
+		t.Errorf("q.Add(p.Sub(q)) = %v, want %v", q.Add(got), p)
+	}
+}
+
+func TestParsePoint(t *testing.T) {
+	tests := map[string]grid.Point{
+		"10,20":    {R: 10, C: 20},
+		"+17,-161": {R: 17, C: -161},
+		"-0,+0":    {R: 0, C: 0},
+	}
+
+	for s, want := range tests {
+		if got := grid.ParsePoint(s); got != want {
+			t.Errorf("ParsePoint(%q) = %v, want %v", s, got, want)
+		}
+	}
+}
+
+func TestParsePointPanics(t *testing.T) {
+	for _, s := range []string{"", "10", "10;20", "a,b"} {
+		t.Run(s, func(t *testing.T) {
+			defer func() {
+				if recover() == nil {
+					t.Errorf("ParsePoint(%q) did not panic", s)
+				}
+			}()
+			grid.ParsePoint(s)
+		})
+	}
+}
+
 func TestDirs(t *testing.T) {
 	tests := map[string]struct {
 		dirs []grid.Point

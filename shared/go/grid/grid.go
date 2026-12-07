@@ -2,6 +2,13 @@
 // in Advent of Code inputs.
 package grid
 
+import (
+	"fmt"
+	"strings"
+
+	"github.com/LaJase/advent-of-code/shared/go/cast"
+)
+
 // Point is a position in a grid (row R, column C), or an offset between
 // two positions.
 type Point struct {
@@ -11,6 +18,23 @@ type Point struct {
 // Add returns p moved by d.
 func (p Point) Add(d Point) Point {
 	return Point{p.R + d.R, p.C + d.C}
+}
+
+// Sub returns the offset that moves q to p (p - q).
+func (p Point) Sub(q Point) Point {
+	return Point{p.R - q.R, p.C - q.C}
+}
+
+// String returns p formatted as "(R, C)".
+func (p Point) String() string {
+	return fmt.Sprintf("(%d, %d)", p.R, p.C)
+}
+
+// ParsePoint parses "a,b" into Point{R: a, C: b}. Signs are allowed
+// ("+17,-161"). It panics if s is not two comma-separated integers.
+func ParsePoint(s string) Point {
+	x, y, _ := strings.Cut(s, ",")
+	return Point{R: cast.ToInt(x), C: cast.ToInt(y)}
 }
 
 // Dirs4 are the offsets to the 4 orthogonal neighbors: up, right, down, left.

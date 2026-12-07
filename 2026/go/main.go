@@ -1,15 +1,15 @@
 // Command go runs the Advent of Code 2026 solutions.
 package main
 
-import "github.com/LaJase/advent-of-code/shared/go/runner"
-
 import (
+	"github.com/LaJase/advent-of-code/shared/go/runner"
+
 	"github.com/LaJase/advent-of-code/2026/go/days/day01"
 	"github.com/LaJase/advent-of-code/2026/go/days/day02"
 	"github.com/LaJase/advent-of-code/2026/go/days/day03"
 	"github.com/LaJase/advent-of-code/2026/go/days/day04"
 	"github.com/LaJase/advent-of-code/2026/go/days/day05"
-	// "github.com/LaJase/advent-of-code/2026/go/days/day06"
+	"github.com/LaJase/advent-of-code/2026/go/days/day06"
 	// "github.com/LaJase/advent-of-code/2026/go/days/day07"
 	// "github.com/LaJase/advent-of-code/2026/go/days/day08"
 	// "github.com/LaJase/advent-of-code/2026/go/days/day09"
@@ -25,8 +25,8 @@ var days = runner.Days{
 	3: {day03.Part1, day03.Part2},
 	4: {day04.Part1, day04.Part2},
 	5: {day05.Part1, day05.Part2},
-	// 6:  {day06.Part1, day06.Part2},
-	// 7:  {day07.Part1, day07.Part2},
+	6: {day06.Part1, day06.Part2},
+	// 7: {day07.Part1, day07.Part2},
 	// 8:  {day08.Part1, day08.Part2},
 	// 9:  {day09.Part1, day09.Part2},
 	// 10: {day10.Part1, day10.Part2},
