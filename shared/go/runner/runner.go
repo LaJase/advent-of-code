@@ -14,7 +14,7 @@ import (
 )
 
 // Solver solves one part of a puzzle.
-type Solver func([]string) int
+type Solver func([]string) string
 
 // Days maps a day number to its two parts.
 type Days map[int][2]Solver
@@ -98,7 +98,7 @@ func Run(days Days, day, part int, path string) error {
 		}
 		start := time.Now()
 		result := solve(lines)
-		fmt.Printf("  Part %d: %d\t(%s)\n", i+1, result, time.Since(start))
+		fmt.Printf("  Part %d: %s\t(%s)\n", i+1, result, time.Since(start))
 	}
 	return nil
 }

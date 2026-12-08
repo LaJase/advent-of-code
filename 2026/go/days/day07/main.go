@@ -75,13 +75,11 @@ func parseInput(input []string) map[string][]rule {
 }
 
 // Part1 solves the first part of the puzzle.
-func Part1(input []string) int {
+func Part1(input []string) string {
 	rules := parseInput(input)
-	// printRules(rules)
 	result := computePosition("SHOVEL", rules)
-	fmt.Println(result)
 
-	return result.R*100000 + result.C
+	return fmt.Sprint(result)
 }
 
 func computePosition(name string, rules map[string][]rule) grid.Point {
@@ -110,7 +108,7 @@ func printRules(rules map[string][]rule) {
 }
 
 // Part2 solves the second part of the puzzle.
-func Part2(input []string) int {
+func Part2(input []string) string {
 	rules := parseInput(input)
 
 	// X cannot be found by following the rules one by one: every line is
@@ -119,5 +117,5 @@ func Part2(input []string) int {
 	x := solveFor("X", rules, func(p grid.Point) int { return p.R })
 	y := solveFor("X", rules, func(p grid.Point) int { return p.C })
 
-	return x*100000 + y
+	return fmt.Sprint(grid.Point{R: x, C: y})
 }

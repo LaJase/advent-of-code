@@ -4,10 +4,11 @@ package day01
 import (
 	"github.com/LaJase/advent-of-code/shared/go/cast"
 	"github.com/LaJase/advent-of-code/shared/go/mathx"
+	"strconv"
 )
 
 // Part1 solves the first part of the puzzle.
-func Part1(input []string) int {
+func Part1(input []string) string {
 	pos := 50
 	cpt := 0
 
@@ -25,11 +26,11 @@ func Part1(input []string) int {
 		}
 	}
 
-	return cpt
+	return strconv.Itoa(cpt)
 }
 
 // Part2 solves the second part of the puzzle.
-func Part2(input []string) int {
+func Part2(input []string) string {
 	pos := 50
 	cpt := 0
 
@@ -73,5 +74,5 @@ func Part2(input []string) int {
 		}
 	}
 
-	return cpt
+	return strconv.Itoa(cpt)
 }

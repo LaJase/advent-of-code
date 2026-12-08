@@ -27,7 +27,7 @@ func (p Point) Sub(q Point) Point {
 
 // String returns p formatted as "(R, C)".
 func (p Point) String() string {
-	return fmt.Sprintf("(%d, %d)", p.R, p.C)
+	return fmt.Sprintf("(%d,%d)", p.R, p.C)
 }
 
 // ParsePoint parses "a,b" into Point{R: a, C: b}. Signs are allowed

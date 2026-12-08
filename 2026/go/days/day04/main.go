@@ -1,22 +1,25 @@
 // Package day04 solves https://adventofcode.com/2026/day/4
 package day04
 
-import "strings"
+import (
+	"strconv"
+	"strings"
+)
 
 // Part1 solves the first part of the puzzle.
-func Part1(input []string) int {
+func Part1(input []string) string {
 	result := 0
 
 	for _, line := range input {
 		result += solveLine(line)
 	}
 
-	return result
+	return strconv.Itoa(result)
 }
 
 // Part2 solves the second part of the puzzle.
-func Part2(input []string) int {
-	return solveLine(strings.Join(input, ""))
+func Part2(input []string) string {
+	return strconv.Itoa(solveLine(strings.Join(input, "")))
 }
 
 type known struct {

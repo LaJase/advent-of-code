@@ -4,6 +4,7 @@ package day06
 import (
 	"fmt"
 	"math"
+	"strconv"
 	"strings"
 
 	"github.com/LaJase/advent-of-code/shared/go/cast"
@@ -28,7 +29,7 @@ func parse(input []string) graph.Graph {
 }
 
 // Part1 solves the first part of the puzzle.
-func Part1(input []string) int {
+func Part1(input []string) string {
 	g := parse(input)
 
 	// Peel the outer layer (corners and borders) until only the center is left.
@@ -46,17 +47,17 @@ func Part1(input []string) int {
 	}
 
 	for center := range g {
-		return center
+		return strconv.Itoa(center)
 	}
 
-	return 0
+	return "0"
 }
 
 // Part2 solves the second part of the puzzle.
 //
 // The answer is the x,y position of light 2026. The runner only prints
 // ints, so it is returned as x*1000 + y: 12022 means "12,22".
-func Part2(input []string) int {
+func Part2(input []string) string {
 	// Positions given by the puzzle: R holds x, C holds y.
 	targets := map[int]grid.Point{
 		1: {R: 47, C: 30},
@@ -65,8 +66,7 @@ func Part2(input []string) int {
 	}
 
 	p := locate(parse(input), targets, 2026)
-	fmt.Println(p)
-	return p.R*100 + p.C
+	return fmt.Sprint(p)
 }
 
 // locate returns the final position of light id once the grid is rotated,

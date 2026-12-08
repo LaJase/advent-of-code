@@ -9,17 +9,17 @@ import (
 
 func TestPart1(t *testing.T) {
 	input := input.MustLines("example.txt")
-	want := 1018513797
+	want := "(10185,13797)"
 	if got := day07.Part1(input); got != want {
-		t.Errorf("Part1() = %d, want %d", got, want)
+		t.Errorf("Part1() = %q, want %q", got, want)
 	}
 }
 
 func TestPart2(t *testing.T) {
 	t.Skip("No examples in the AoC text")
 	input := input.MustLines("example.txt")
-	want := 0
+	want := "0"
 	if got := day07.Part2(input); got != want {
-		t.Errorf("Part2() = %d, want %d", got, want)
+		t.Errorf("Part2() = %q, want %q", got, want)
 	}
 }

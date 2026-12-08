@@ -4,6 +4,7 @@ package day05
 import (
 	"cmp"
 	"slices"
+	"strconv"
 	"strings"
 
 	"github.com/LaJase/advent-of-code/shared/go/cast"
@@ -20,7 +21,7 @@ func extractPlage(line string) plage {
 }
 
 // Part1 solves the first part of the puzzle.
-func Part1(input []string) int {
+func Part1(input []string) string {
 	isIng := false
 	allPlage := []plage{}
 	result := 0
@@ -45,11 +46,11 @@ func Part1(input []string) int {
 		}
 	}
 
-	return result
+	return strconv.Itoa(result)
 }
 
 // Part2 solves the second part of the puzzle.
-func Part2(input []string) int {
+func Part2(input []string) string {
 	result := 0
 	allPlage := []plage{}
 
@@ -79,5 +80,5 @@ func Part2(input []string) int {
 
 	result += plagesCourantes.end - plagesCourantes.start + 1
 
-	return result
+	return strconv.Itoa(result)
 }

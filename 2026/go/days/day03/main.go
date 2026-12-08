@@ -1,10 +1,13 @@
 // Package day03 solves https://adventofcode.com/2026/day/3
 package day03
 
-import "github.com/LaJase/advent-of-code/shared/go/grid"
+import (
+	"github.com/LaJase/advent-of-code/shared/go/grid"
+	"strconv"
+)
 
 // Part1 solves the first part of the puzzle.
-func Part1(input []string) int {
+func Part1(input []string) string {
 	size := len(input)
 	result := 0
 
@@ -25,11 +28,11 @@ func Part1(input []string) int {
 		}
 	}
 
-	return result
+	return strconv.Itoa(result)
 }
 
 // Part2 solves the second part of the puzzle.
-func Part2(input []string) int {
+func Part2(input []string) string {
 	var trees []grid.Point
 	isTree := make(map[grid.Point]bool)
 
@@ -66,5 +69,5 @@ func Part2(input []string) int {
 		}
 	}
 
-	return result / 4
+	return strconv.Itoa(result / 4)
 }

@@ -1,10 +1,13 @@
 // Package day04 solves https://adventofcode.com/2025/day/4
 package day04
 
-import "github.com/LaJase/advent-of-code/shared/go/grid"
+import (
+	"github.com/LaJase/advent-of-code/shared/go/grid"
+	"strconv"
+)
 
 // Part1 solves the first part of the puzzle.
-func Part1(input []string) int {
+func Part1(input []string) string {
 	g := grid.Parse(input)
 	result := 0
 
@@ -16,11 +19,11 @@ func Part1(input []string) int {
 		}
 	}
 
-	return result
+	return strconv.Itoa(result)
 }
 
 // Part2 solves the second part of the puzzle.
-func Part2(input []string) int {
+func Part2(input []string) string {
 	g := grid.Parse(input)
 	result := 0
 
@@ -41,7 +44,7 @@ func Part2(input []string) int {
 		}
 	}
 
-	return result
+	return strconv.Itoa(result)
 }
 
 // countNeighbors returns the number of rolls ('@') among the 8 neighbors of p in g.

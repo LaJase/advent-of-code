@@ -2,6 +2,7 @@
 package day05
 
 import (
+	"strconv"
 	"strings"
 
 	"github.com/LaJase/advent-of-code/shared/go/cast"
@@ -117,7 +118,7 @@ func explorer(buttons []button, nbInput int, alreadyComputed map[int]bool, level
 }
 
 // Part1 solves the first part of the puzzle.
-func Part1(input []string) int {
+func Part1(input []string) string {
 	result := 0
 	buttons := parseInput(input)
 
@@ -128,7 +129,7 @@ func Part1(input []string) int {
 		result += k
 	}
 
-	return result
+	return strconv.Itoa(result)
 }
 
 const screenSize = 10000
@@ -148,10 +149,10 @@ func explorerPart2(buttons []button, nbInput int, seen []bool) int {
 }
 
 // Part2 solves the second part of the puzzle.
-func Part2(input []string) int {
+func Part2(input []string) string {
 	buttons := parseInput(input)
 
 	seen := make([]bool, screenSize)
 	seen[0] = true
-	return explorerPart2(buttons, 0, seen)
+	return strconv.Itoa(explorerPart2(buttons, 0, seen))
 }

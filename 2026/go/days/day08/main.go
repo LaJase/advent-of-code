@@ -1,11 +1,7 @@
 // Package day08 solves https://adventofcode.com/2026/day/8
 package day08
 
-import (
-	"fmt"
-
-	"github.com/LaJase/advent-of-code/shared/go/cast"
-)
+import "github.com/LaJase/advent-of-code/shared/go/cast"
 
 type state struct {
 	seed   string
@@ -30,9 +26,7 @@ func reverseString(s string) string {
 }
 
 // Part1 solves the first part of the puzzle.
-func Part1(input []string) int {
-	result := 0
-
+func Part1(input []string) string {
 	s := parseInput(input)
 	line := s.seed
 
@@ -45,16 +39,12 @@ func Part1(input []string) int {
 		pos++
 	}
 
-	fmt.Println(line[s.start-1 : s.start+s.lenght-1])
-	return result
+	return line[s.start-1 : s.start+s.lenght-1]
 }
 
 // Part2 solves the second part of the puzzle.
-func Part2(input []string) int {
-	result := 0
-
+func Part2(input []string) string {
 	s := parseInput(input)
-	fmt.Println(s)
 	line := s.seed
 	n := 100_000_000_000_000
 
@@ -72,9 +62,7 @@ func Part2(input []string) int {
 		}
 	}
 
-	fmt.Println(res)
-
-	return result
+	return res
 }
 
 func compute(start, from int) (int, int) {

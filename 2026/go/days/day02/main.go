@@ -1,7 +1,10 @@
 // Package day02 solves https://adventofcode.com/2026/day/2
 package day02
 
-import "strings"
+import (
+	"strconv"
+	"strings"
+)
 
 // waypoints lists the positions of the circuit, in travel order.
 const waypoints = "roygbv"
@@ -16,7 +19,7 @@ func dist(from, to int) int {
 }
 
 // Part1 solves the first part of the puzzle.
-func Part1(input []string) int {
+func Part1(input []string) string {
 	result, actual := 0, 0
 
 	for _, r := range input[0] {
@@ -28,11 +31,11 @@ func Part1(input []string) int {
 		actual = target
 	}
 
-	return result
+	return strconv.Itoa(result)
 }
 
 // Part2 solves the second part of the puzzle.
-func Part2(input []string) int {
+func Part2(input []string) string {
 	var counts [len(waypoints)]int
 
 	for _, r := range input[0] {
@@ -57,5 +60,5 @@ func Part2(input []string) int {
 		step(target)
 	}
 
-	return result
+	return strconv.Itoa(result)
 }

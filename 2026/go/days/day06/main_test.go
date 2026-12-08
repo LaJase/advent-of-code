@@ -9,9 +9,9 @@ import (
 
 func TestPart1(t *testing.T) {
 	input := input.MustLines("example.txt")
-	want := 6
+	want := "6"
 	if got := day06.Part1(input); got != want {
-		t.Errorf("Part1() = %d, want %d", got, want)
+		t.Errorf("Part1() = %q, want %q", got, want)
 	}
 }
 

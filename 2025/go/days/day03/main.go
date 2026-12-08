@@ -2,6 +2,7 @@
 package day03
 
 import (
+	"strconv"
 	"strings"
 
 	"github.com/LaJase/advent-of-code/shared/go/cast"
@@ -10,7 +11,7 @@ import (
 var nbs = []int{9, 8, 7, 6, 5, 4, 3, 2, 1}
 
 // Part1 solves the first part of the puzzle.
-func Part1(input []string) int {
+func Part1(input []string) string {
 	result := 0
 
 	for _, line := range input {
@@ -38,11 +39,11 @@ func Part1(input []string) int {
 		}
 	}
 
-	return result
+	return strconv.Itoa(result)
 }
 
 // Part2 solves the second part of the puzzle.
-func Part2(input []string) int {
+func Part2(input []string) string {
 	result := 0
 
 	for _, line := range input {
@@ -63,5 +64,5 @@ func Part2(input []string) int {
 		result += lineRes
 	}
 
-	return result
+	return strconv.Itoa(result)
 }

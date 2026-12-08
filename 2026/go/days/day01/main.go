@@ -5,12 +5,13 @@ import (
 	"cmp"
 	"maps"
 	"slices"
+	"strconv"
 
 	"github.com/LaJase/advent-of-code/shared/go/cast"
 )
 
 // Part1 solves the first part of the puzzle.
-func Part1(input []string) int {
+func Part1(input []string) string {
 	occurences := make(map[int]int)
 
 	for _, line := range input {
@@ -31,11 +32,11 @@ func Part1(input []string) int {
 		result *= k
 	}
 
-	return result
+	return strconv.Itoa(result)
 }
 
 // Part2 solves the second part of the puzzle.
-func Part2(input []string) int {
+func Part2(input []string) string {
 	occurences := make(map[int]int)
 
 	for _, line := range input {
@@ -56,5 +57,5 @@ func Part2(input []string) int {
 		result *= k
 	}
 
-	return result
+	return strconv.Itoa(result)
 }
