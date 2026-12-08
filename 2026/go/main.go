@@ -11,7 +11,7 @@ import (
 	"github.com/LaJase/advent-of-code/2026/go/days/day05"
 	"github.com/LaJase/advent-of-code/2026/go/days/day06"
 	"github.com/LaJase/advent-of-code/2026/go/days/day07"
-	// "github.com/LaJase/advent-of-code/2026/go/days/day08"
+	"github.com/LaJase/advent-of-code/2026/go/days/day08"
 	// "github.com/LaJase/advent-of-code/2026/go/days/day09"
 	// "github.com/LaJase/advent-of-code/2026/go/days/day10"
 	// "github.com/LaJase/advent-of-code/2026/go/days/day11"
@@ -27,7 +27,7 @@ var days = runner.Days{
 	5: {day05.Part1, day05.Part2},
 	6: {day06.Part1, day06.Part2},
 	7: {day07.Part1, day07.Part2},
-	// 8:  {day08.Part1, day08.Part2},
+	8: {day08.Part1, day08.Part2},
 	// 9:  {day09.Part1, day09.Part2},
 	// 10: {day10.Part1, day10.Part2},
 	// 11: {day11.Part1, day11.Part2},
