@@ -4,7 +4,6 @@ package day09
 import (
 	"fmt"
 	"strconv"
-	"strings"
 
 	"github.com/LaJase/advent-of-code/shared/go/grid"
 )
@@ -54,94 +53,79 @@ func printBoard(s state) {
 	fmt.Println()
 }
 
-var look = map[string]grid.Point{
-	"W": {R: 0, C: -1},
-	"E": {R: 0, C: 1},
-	"N": {R: -1, C: 0},
-	"S": {R: 1, C: 0},
+// dir is one of the 4 directions. Its value is also its index in grid.Dirs4
+// (up, right, down, left), so grid.Dirs4[d] is the offset to move toward d.
+type dir int
+
+const (
+	north dir = iota
+	east
+	south
+	west
+)
+
+// opposite returns the direction pointing back: north <-> south, east <-> west.
+func (d dir) opposite() dir {
+	return (d + 2) % 4
 }
 
-var invalidIfMissing = map[string]string{
-	"E": "F-L",
-	"W": "J-7",
-	"S": "F|7",
-	"N": "J|L",
+// connections lists, for each trace shape, the two directions it links to.
+// It is the only table describing the shapes: every rule is derived from it.
+var connections = map[byte][2]dir{
+	'|': {north, south},
+	'-': {east, west},
+	'F': {south, east},
+	'7': {south, west},
+	'L': {north, east},
+	'J': {north, west},
 }
 
-var invalidIfPresent = map[string]map[byte]string{
-	"E": {
-		'|': "F-L",
-		'F': "F-L",
-		'L': "F-L",
-		'#': "F-L",
-		'7': "J|7",
-		'J': "J|7",
-		'-': "J|7",
-	},
-	"W": {
-		'|': "J-7",
-		'7': "J-7",
-		'J': "J-7",
-		'#': "J-7",
-		'-': "F|L",
-		'F': "F|L",
-		'L': "F|L",
-	},
-	"S": {
-		'-': "F|7",
-		'F': "F|7",
-		'7': "F|7",
-		'#': "F|7",
-		'|': "L-J",
-		'J': "L-J",
-		'L': "L-J",
-	},
-	"N": {
-		'-': "J|L",
-		'L': "J|L",
-		'J': "J|L",
-		'#': "J|L",
-		'|': "F-7",
-		'7': "F-7",
-		'F': "F-7",
-	},
+// connects reports whether tile links to its neighbor in direction d.
+// Tiles that are not traces ('#', '.') link to nothing.
+func connects(tile byte, d dir) bool {
+	c, ok := connections[tile]
+	return ok && (c[0] == d || c[1] == d)
 }
 
-func removeAnyChars(s, removeChars string) string {
-	return strings.Map(func(r rune) rune {
-		if strings.ContainsRune(removeChars, r) {
-			return -1
+// fits reports whether shape, placed at pos, agrees with every known neighbor:
+// it must link toward d exactly when the neighbor in d links back toward it.
+// The board edge and '#' never link back; a '.' neighbor gives no information.
+func fits(board [][]byte, pos grid.Point, shape byte) bool {
+	for d := north; d <= west; d++ {
+		n := pos.Add(grid.Dirs4[d])
+		inside := grid.InBounds(board, n)
+		if inside && board[n.R][n.C] == '.' {
+			continue
 		}
-		return r
-	}, s)
+		linksBack := inside && connects(board[n.R][n.C], d.opposite())
+		if connects(shape, d) != linksBack {
+			return false
+		}
+	}
+	return true
 }
 
-func findShape(board [][]byte, pos grid.Point) (byte, bool) {
+// solve returns the shape of the damaged trace at pos and true when
+// exactly one shape fits its neighbors. Otherwise it returns the tile
+// unchanged and false.
+func solve(board [][]byte, pos grid.Point) (byte, bool) {
 	if board[pos.R][pos.C] != '.' {
 		return board[pos.R][pos.C], false
 	}
 
-	possibilities := "-|J7LF"
-	for k, v := range look {
-		n := pos.Add(v)
-		if !grid.InBounds(board, n) {
-			possibilities = removeAnyChars(possibilities, invalidIfMissing[k])
-		} else {
-			if toRemove, ok := invalidIfPresent[k][board[n.R][n.C]]; ok {
-				possibilities = removeAnyChars(possibilities, toRemove)
-			}
+	var candidate byte
+	count := 0
+	for shape := range connections {
+		if fits(board, pos, shape) {
+			candidate = shape
+			count++
 		}
 	}
 
-	if len(possibilities) == 0 {
+	if count != 1 {
 		return '.', false
 	}
-
-	if len(possibilities) > 1 {
-		return '.', false
-	}
-
-	return possibilities[0], true
+	return candidate, true
 }
 
 // Part1 solves the first part of the puzzle.
@@ -152,7 +136,7 @@ func Part1(input []string) string {
 		found := false
 		for r, row := range s.board {
 			for c := range row {
-				deduced, ok := findShape(s.board, grid.Point{R: r, C: c})
+				deduced, ok := solve(s.board, grid.Point{R: r, C: c})
 				if ok {
 					found = true
 				}
@@ -163,6 +147,8 @@ func Part1(input []string) string {
 			break
 		}
 	}
+
+	printBoard(s)
 
 	return strconv.Itoa(computeTime(s.board))
 }
