@@ -12,7 +12,7 @@
 | [Day 6](https://adventofcode.com/2026/day/6)   | [🌟 🌟](./go/days/day06/main.go) |
 | [Day 7](https://adventofcode.com/2026/day/7)   | [🌟](./go/days/day07/main.go)    |
 | [Day 8](https://adventofcode.com/2026/day/8)   | [🌟 🌟](./go/days/day08/main.go) |
-| [Day 9](https://adventofcode.com/2026/day/9)   |                                  |
+| [Day 9](https://adventofcode.com/2026/day/9)   | [🌟](./go/days/day09/main.go)    |
 | [Day 10](https://adventofcode.com/2026/day/10) |                                  |
 | [Day 11](https://adventofcode.com/2026/day/11) |                                  |
 | [Day 12](https://adventofcode.com/2026/day/12) |                                  |

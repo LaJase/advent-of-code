@@ -1,6 +1,7 @@
 // Package queue provides a generic FIFO queue.
 package queue
 
+// Queue is a FIFO queue; the zero value is ready to use.
 type Queue[T any] struct {
 	items []T
 	head  int
